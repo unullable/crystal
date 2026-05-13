@@ -25,9 +25,16 @@ lib LibC
   MADV_DONTFORK         = 10
   MADV_HUGEPAGE         = 14
   MADV_NOHUGEPAGE       = 15
+  MCL_CURRENT           = 1
+  MCL_FUTURE            = 2
+  MCL_ONFAULT           = 4
 
   fun mmap(addr : Void*, len : SizeT, prot : Int, flags : Int, fd : Int, offset : OffT) : Void*
   fun mprotect(addr : Void*, len : SizeT, prot : Int) : Int
   fun munmap(addr : Void*, len : SizeT) : Int
   fun madvise(addr : Void*, len : SizeT, advice : Int) : Int
+  fun mlockall(flags : Int) : Int
+  fun munlockall : Int
+  # fun mlock(addr : Void*, len : SizeT) : Int
+  # fun mlock2(addr : Void*, len : SizeT, flags : UInt) : Int
 end
